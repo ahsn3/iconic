@@ -160,7 +160,7 @@ function setLang(lang) {
     currentLang = lang;
     const dict = I18N[lang];
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = 'ltr';   // layout never mirrors; only the words change
     $$('[data-i18n]').forEach(el => {
         const val = dict[el.dataset.i18n];
         if (typeof val === 'string') el.textContent = val;
@@ -730,7 +730,7 @@ function switchLang(lang) {
     const body = document.body;
     // a soft light flare sweeps across in the reading direction of the new language
     const flare = document.createElement('div');
-    flare.className = 'lang-flare' + (lang === 'ar' ? ' rev' : '');
+    flare.className = 'lang-flare';
     body.appendChild(flare);
     flare.addEventListener('animationend', () => flare.remove());
     body.classList.add('lang-fx', 'lang-out');
