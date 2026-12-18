@@ -630,6 +630,11 @@ html[lang="ar"] .wa-copy { font-family: 'Cairo', sans-serif; }
 .btn-primary:hover .fa-arrow-down, [dir="rtl"] .btn-primary:hover .fa-arrow-down { transform: translateY(3px); }
 
 /* Arabic keeps the same left-to-right layout; each line of Arabic text still reads correctly */
+/* Arabic: cards run right-to-left (1 on the right), each card's content stays as in English */
+html[lang="ar"] :is(.services-grid, .process-line, .stats, .cta-actions, .feat-grid) { direction: rtl; }
+html[lang="ar"] :is(.services-grid, .process-line, .stats, .cta-actions, .feat-grid) > * { direction: ltr; }
+html[lang="ar"] .process-progress { transform-origin: right; }
+
 /* Word-by-word animated text: keep Arabic word order right-to-left, but left-aligned like English */
 html[lang="ar"] :is(.split, .scrub) { direction: rtl; text-align: left; }
 html[lang="ar"] :is(p, h1, h2, h3, li, small, strong, .nav-link, .eyebrow, .btn, .explore, .o-name, .wa-sub) { unicode-bidi: plaintext; text-align: match-parent; }
