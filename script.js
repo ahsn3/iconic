@@ -433,7 +433,7 @@ function initNav() {
         navbar.classList.toggle('scrolled', y > 40);
         navbar.classList.toggle('hide', y > lastY && y > 400 && !menu.classList.contains('active'));
         lastY = y;
-        progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+        if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
         toTop.classList.toggle('show', y > 500);
         if (waFloat) waFloat.classList.toggle('show', y > 300);
 

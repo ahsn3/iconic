@@ -103,11 +103,14 @@ body::after {
 
 /* ---------- Navbar ---------- */
 .navbar {
-    position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.1rem 0;
+    position: fixed; top: 0; width: 100%; z-index: 1000; padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 0 1.1rem;
     transition: padding .4s, transform .4s var(--ease);
 }
 .navbar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(var(--bg-rgb),.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .4s; }
-.navbar.scrolled { padding: .6rem 0; }
+.navbar.scrolled { padding: calc(.6rem + env(safe-area-inset-top, 0px)) 0 .6rem; }
+/* the bar's glass also fills the phone status-bar area above it */
+.navbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 120px; z-index: -1; background: var(--bg); opacity: 0; transition: opacity .4s; }
+.navbar.scrolled::after { opacity: 1; }
 .navbar.scrolled::before { opacity: 1; }
 .navbar.hide { transform: translateY(-100%); }
 .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -164,7 +167,6 @@ body::after {
 }
 .hero-orbit { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(196,146,76,.14); }
-.orbit::after { content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 16px var(--gold); }
 .orbit-1 { width: 520px; height: 520px; animation: spin 26s linear infinite; }
 .orbit-2 { width: 760px; height: 760px; animation: spin 40s linear infinite reverse; border-style: dashed; }
 .orbit-3 { width: 1000px; height: 1000px; animation: spin 60s linear infinite; }
@@ -393,16 +395,16 @@ html[lang="ar"] .cta-title { letter-spacing: 0; line-height: 1.35; }
 
 /* ---------- Floating buttons ---------- */
 .wa-float {
-    position: fixed; bottom: 28px; left: 28px; width: 58px; height: 58px; border-radius: 50%; z-index: 999;
+    position: fixed; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); left: 28px; width: 58px; height: 58px; border-radius: 50%; z-index: 999;
     display: grid; place-items: center; font-size: 1.8rem; color: #fff; text-decoration: none; background: #25d366;
-    box-shadow: 0 8px 30px rgba(37,211,102,.45); transform: scale(0); transition: transform .5s var(--ease);
+    box-shadow: 0 4px 14px rgba(37,211,102,.35); transform: scale(0); transition: transform .5s var(--ease);
 }
 .wa-float.show { transform: scale(1); }
 .wa-float::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: ring 2s ease-out infinite; }
 @keyframes ring { to { transform: scale(1.6); opacity: 0; } }
 [dir="rtl"] .wa-float { left: auto; right: 28px; }
 .scroll-to-top {
-    position: fixed; bottom: 32px; right: 28px; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(196,146,76,.5); z-index: 999;
+    position: fixed; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); right: 28px; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(196,146,76,.5); z-index: 999;
     background: rgba(var(--glass-rgb),.8); backdrop-filter: blur(8px); color: var(--gold-2); font-size: 1.05rem; cursor: pointer;
     opacity: 0; visibility: hidden; transform: translateY(20px); transition: all .4s var(--ease);
 }
@@ -453,8 +455,8 @@ html[lang="ar"] .cta-title { letter-spacing: 0; line-height: 1.35; }
     .orbit-1 { width: 340px; height: 340px; } .orbit-2 { width: 520px; height: 520px; }
     .chip-1 { left: 0; } .chip-2 { right: 0; }
     .lang-btn { padding: .3rem .55rem; }
-    .wa-float { width: 52px; height: 52px; bottom: 20px; left: 20px; }
-    .scroll-to-top { bottom: 24px; right: 20px; width: 44px; height: 44px; }
+    .wa-float { width: 52px; height: 52px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 20px; }
+    .scroll-to-top { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); right: 20px; width: 44px; height: 44px; }
 }
 
 /* ==========================================================
