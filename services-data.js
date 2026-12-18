@@ -107,7 +107,7 @@ window.SERVICES = [
         tr: { name: 'Web Sitesi Geliştirme', tagline: 'Sizin kadar çalışkan web siteleri.',
             intro: 'Hızlı, mobil uyumlu web siteleri ve e-ticaret mağazaları tasarlayıp geliştiriyoruz — yönetimi kolay, Google\'a hazır ve ziyaretçiyi müşteriye dönüştürmek için tasarlanmış.',
             f: [['UI/UX tasarım', 'Müşterinizin yolculuğuna göre tasarlanmış arayüzler.'], ['Özel geliştirme', 'Temiz kod, hızlı açılış, her ekran boyutu.'], ['E-ticaret', 'Ödeme, kargo ve stok yönetimli online mağazalar.'], ['SEO', 'İlk günden Google\'da bulunmak için hazır.'], ['Çoklu dil', 'Türkçe, İngilizce, Arapça ve fazlası.'], ['Barındırma & bakım', 'Alan adı, hosting, güncelleme ve destek.']] },
-        ar: { name: 'تطوير المواقع', tagline: 'مواقع تعمل بجد مثلك.',
+        ar: { name: 'تطوير المواقع', tagline: 'مواقع سريعة وأنيقة تعمل لأجلك على مدار الساعة.',
             intro: 'نصمم ونبني مواقع ومتاجر إلكترونية سريعة ومتجاوبة — سهلة الإدارة، جاهزة لجوجل، ومصممة لتحويل الزوار إلى عملاء.',
             f: [['تصميم UI/UX', 'واجهات مصممة حول رحلة عميلك.'], ['برمجة مخصصة', 'كود نظيف وتحميل سريع ولكل الشاشات.'], ['المتاجر الإلكترونية', 'متاجر مع الدفع والشحن وإدارة المخزون.'], ['تحسين محركات البحث', 'جاهز للظهور على جوجل من اليوم الأول.'], ['تعدد اللغات', 'التركية والإنجليزية والعربية وغيرها.'], ['الاستضافة والدعم', 'الدومين والاستضافة والتحديثات والدعم.']] }
     },
