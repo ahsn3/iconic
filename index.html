@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iconic Türkiye - Social Media Marketing & Creative Agency</title>
+    <meta name="description" content="Iconic is a social media marketing & creative agency in Türkiye. Strategy, content, design, video, websites and apps. Not just media... it's Iconic.">
+    <meta name="keywords" content="sosyal medya ajansı, dijital pazarlama, reklam ajansı türkiye, social media agency turkey, graphic design, web development, video production, iconic">
+    <meta name="author" content="Iconic Türkiye">
+    <meta name="theme-color" content="#0a0806">
+
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="favicon-16x16.png" sizes="16x16">
+    <link rel="apple-touch-icon" href="assets/logo.jpg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="canonical" href="https://iconicinf.online">
+
+    <meta property="og:title" content="Iconic Türkiye - Social Media Marketing & Creative Agency">
+    <meta property="og:description" content="Not just media... it's Iconic. Social media, design, video, web & apps from Türkiye.">
+    <meta property="og:image" content="https://iconicinf.online/assets/logo.jpg">
+    <meta property="og:url" content="https://iconicinf.online">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Iconic Türkiye">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Iconic Türkiye - Social Media Marketing & Creative Agency">
+    <meta name="twitter:image" content="https://iconicinf.online/assets/logo.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Iconic Türkiye",
+      "url": "https://iconicinf.online",
+      "logo": "https://iconicinf.online/assets/logo.jpg",
+      "slogan": "Not just media... it's Iconic",
+      "telephone": "+905013450175",
+      "address": { "@type": "PostalAddress", "addressCountry": "TR" },
+      "sameAs": [
+        "https://www.instagram.com/iconic_turkiye",
+        "https://wa.me/905013450175"
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+    <!-- Preloader: aperture opens -->
+    <div class="preloader" aria-hidden="true">
+        <div class="aperture">
+            <svg viewBox="0 0 100 100" class="aperture-svg">
+                <circle cx="50" cy="50" r="46" class="aperture-ring"/>
+                <g class="shutter" id="preShutter"></g>
+            </svg>
+        </div>
+        <div class="preloader-count"><span id="loadCount">0</span>%</div>
+    </div>
+
+    <!-- Custom cursor & scroll progress -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="hamburger" aria-label="Menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <a href="#home" class="nav-logo"><img src="assets/iconic.png" alt="Iconic" class="logo-img"></a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+                <li><a href="#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+                <li><a href="#process" class="nav-link" data-i18n="nav.process">Process</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+            <div class="language-switcher">
+                <button class="lang-btn" data-lang="tr">TR</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ar">ع</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <canvas id="particles" aria-hidden="true"></canvas>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-orbit" aria-hidden="true">
+            <span class="orbit orbit-1"></span>
+            <span class="orbit orbit-2"></span>
+            <span class="orbit orbit-3"></span>
+        </div>
+        <div class="hero-container">
+            <div class="hero-badge reveal-up" style="--d:.1s">
+                <span class="pulse-dot"></span>
+                <span data-i18n="hero.badge">Creative agency · Türkiye</span>
+            </div>
+            <div class="hero-logo reveal-up" style="--d:.25s">
+                <img src="assets/iconic.png" alt="Iconic - Not just media... it's Iconic" class="hero-logo-img">
+            </div>
+            <h1 class="hero-title">
+                <span class="line"><span class="line-inner" data-i18n="hero.title1">We make brands</span></span>
+                <span class="line"><span class="line-inner"><span class="rotator" id="rotator">iconic</span></span></span>
+            </h1>
+            <p class="hero-description reveal-up" style="--d:.9s" data-i18n="hero.desc">
+                Social media, design, video, websites and apps — crafted in Türkiye for brands that refuse to blend in.
+            </p>
+            <div class="hero-buttons reveal-up" style="--d:1.05s">
+                <a href="#contact" class="btn btn-primary magnetic"><span data-i18n="hero.cta1">Start your project</span> <i class="fas fa-arrow-right"></i></a>
+                <a href="#services" class="btn btn-secondary magnetic" data-i18n="hero.cta2">Our services</a>
+            </div>
+        </div>
+        <a href="#marquee" class="scroll-hint" aria-label="Scroll"><span></span></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" id="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Social Media</span><i>✦</i><span>Branding</span><i>✦</i><span>Content</span><i>✦</i><span>Video</span><i>✦</i><span>Web</span><i>✦</i><span>Apps</span><i>✦</i><span>Ads</span><i>✦</i>
+            <span>Social Media</span><i>✦</i><span>Branding</span><i>✦</i><span>Content</span><i>✦</i><span>Video</span><i>✦</i><span>Web</span><i>✦</i><span>Apps</span><i>✦</i><span>Ads</span><i>✦</i>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow" data-i18n="services.eyebrow">What we do</span>
+                <h2 class="section-title" data-i18n="services.title">Our Services</h2>
+                <p class="section-subtitle" data-i18n="services.subtitle">Everything your brand needs to own the feed — under one roof.</p>
+            </div>
+            <div class="services-grid">
+                <article class="service-card reveal tilt" style="--d:0s">
+                    <span class="card-num">01</span>
+                    <div class="service-icon"><i class="fas fa-hashtag"></i></div>
+                    <h3 data-i18n="s1.title">Social Media Marketing</h3>
+                    <p data-i18n="s1.desc">Strategy, content calendars, community management and paid campaigns that grow real audiences.</p>
+                </article>
+                <article class="service-card reveal tilt" style="--d:.08s">
+                    <span class="card-num">02</span>
+                    <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+                    <h3 data-i18n="s2.title">Branding & Graphic Design</h3>
+                    <p data-i18n="s2.desc">Logos, visual identities and scroll-stopping social graphics that make you instantly recognisable.</p>
+                </article>
+                <article class="service-card reveal tilt" style="--d:.16s">
+                    <span class="card-num">03</span>
+                    <div class="service-icon"><i class="fas fa-clapperboard"></i></div>
+                    <h3 data-i18n="s3.title">Video Production & Editing</h3>
+                    <p data-i18n="s3.desc">Reels, commercials, product films and event coverage — shot, cut and colour-graded in-house.</p>
+                </article>
+                <article class="service-card reveal tilt" style="--d:.24s">
+                    <span class="card-num">04</span>
+                    <div class="service-icon"><i class="fas fa-code"></i></div>
+                    <h3 data-i18n="s4.title">Website Development</h3>
+                    <p data-i18n="s4.desc">Fast, beautiful websites and e-commerce stores built to turn visitors into customers.</p>
+                </article>
+                <article class="service-card reveal tilt" style="--d:.32s">
+                    <span class="card-num">05</span>
+                    <div class="service-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <h3 data-i18n="s5.title">iOS & Android Apps</h3>
+                    <p data-i18n="s5.desc">Native and cross-platform mobile apps, from idea and design to App Store launch.</p>
+                </article>
+                <article class="service-card reveal tilt" style="--d:.4s">
+                    <span class="card-num">06</span>
+                    <div class="service-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 data-i18n="s6.title">Ads & Performance</h3>
+                    <p data-i18n="s6.desc">Meta & Google ad campaigns with clear targeting, testing and reporting you can actually read.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow" data-i18n="process.eyebrow">How we work</span>
+                <h2 class="section-title" data-i18n="process.title">From idea to iconic</h2>
+            </div>
+            <div class="process-line">
+                <div class="process-progress"></div>
+                <div class="step reveal" style="--d:0s">
+                    <div class="step-dot">1</div>
+                    <h3 data-i18n="p1.title">Discover</h3>
+                    <p data-i18n="p1.desc">We learn your brand, your audience and your goals.</p>
+                </div>
+                <div class="step reveal" style="--d:.1s">
+                    <div class="step-dot">2</div>
+                    <h3 data-i18n="p2.title">Strategise</h3>
+                    <p data-i18n="p2.desc">A clear plan: platforms, tone, content pillars and KPIs.</p>
+                </div>
+                <div class="step reveal" style="--d:.2s">
+                    <div class="step-dot">3</div>
+                    <h3 data-i18n="p3.title">Create</h3>
+                    <p data-i18n="p3.desc">Design, shoot, edit and build — every detail on-brand.</p>
+                </div>
+                <div class="step reveal" style="--d:.3s">
+                    <div class="step-dot">4</div>
+                    <h3 data-i18n="p4.title">Grow</h3>
+                    <p data-i18n="p4.desc">Launch, measure, optimise and scale what works.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <span class="eyebrow" data-i18n="about.eyebrow">Who we are</span>
+                    <h2 class="section-title" data-i18n="about.title">Not just media… it's Iconic</h2>
+                    <p class="about-description" data-i18n="about.p1">Iconic is a creative agency based in Türkiye. We help brands stand out with bold strategy, stunning design and content people actually stop to watch.</p>
+                    <p class="about-description" data-i18n="about.p2">Our team blends marketing thinking with artistic craft — from startups to established companies, we treat every brand like it's our own.</p>
+                    <div class="stats">
+                        <div class="stat-item"><h3><span class="counter" data-target="500">0</span>+</h3><p data-i18n="stats.projects">Projects</p></div>
+                        <div class="stat-item"><h3><span class="counter" data-target="200">0</span>+</h3><p data-i18n="stats.clients">Happy clients</p></div>
+                        <div class="stat-item"><h3><span class="counter" data-target="5">0</span>+</h3><p data-i18n="stats.years">Years</p></div>
+                    </div>
+                </div>
+                <div class="about-visual reveal" style="--d:.15s">
+                    <div class="aperture-big tilt">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="48" class="ab-ring"/>
+                            <circle cx="50" cy="50" r="40" class="ab-ring dashed"/>
+                            <g class="shutter ab-shutter" id="aboutShutter"></g>
+                        </svg>
+                        <div class="float-chip chip-1"><i class="fas fa-heart"></i> 12.4K</div>
+                        <div class="float-chip chip-2"><i class="fas fa-thumbs-up"></i> +38%</div>
+                        <div class="float-chip chip-3"><i class="fas fa-play"></i> 1.2M</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Iconic family / Zeronix -->
+    <section id="family" class="family">
+        <div class="container">
+            <div class="family-card reveal">
+                <div class="family-scan" aria-hidden="true"></div>
+                <span class="eyebrow" data-i18n="family.eyebrow">The Iconic family</span>
+                <h2 class="family-title"><span data-i18n="family.title">Something new is coming</span></h2>
+                <div class="zeronix glitch" data-text="ZERONIX">ZERONIX</div>
+                <p class="family-desc" data-i18n="family.desc">A new brand is growing under the Iconic umbrella. Stay tuned — we're building it together.</p>
+                <span class="soon-pill"><span class="pulse-dot"></span> <span data-i18n="family.soon">Coming soon</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA landing -->
+    <section id="contact" class="contact">
+        <div class="contact-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="cta reveal">
+                <span class="eyebrow" data-i18n="contact.eyebrow">Let's talk</span>
+                <h2 class="cta-title">
+                    <span data-i18n="contact.title1">Ready to make your brand</span>
+                    <span class="gold-text shine">iconic?</span>
+                </h2>
+                <p class="cta-sub" data-i18n="contact.sub">No forms, no waiting. Message us directly and we'll get back to you fast.</p>
+
+                <div class="cta-actions">
+                    <a class="cta-card cta-whatsapp magnetic" id="waLink" href="https://wa.me/905013450175" target="_blank" rel="noopener">
+                        <span class="cta-icon"><i class="fab fa-whatsapp"></i></span>
+                        <span class="cta-text">
+                            <strong data-i18n="contact.wa">Chat on WhatsApp</strong>
+                            <small>+90 501 345 01 75</small>
+                        </span>
+                        <i class="fas fa-arrow-right cta-arrow"></i>
+                    </a>
+                    <a class="cta-card cta-instagram magnetic" href="https://www.instagram.com/iconic_turkiye" target="_blank" rel="noopener">
+                        <span class="cta-icon"><i class="fab fa-instagram"></i></span>
+                        <span class="cta-text">
+                            <strong data-i18n="contact.ig">Follow on Instagram</strong>
+                            <small>@iconic_turkiye</small>
+                        </span>
+                        <i class="fas fa-arrow-right cta-arrow"></i>
+                    </a>
+                    <a class="cta-card cta-phone magnetic" href="tel:+905013450175">
+                        <span class="cta-icon"><i class="fas fa-phone"></i></span>
+                        <span class="cta-text">
+                            <strong data-i18n="contact.call">Call us</strong>
+                            <small dir="ltr">+90 501 345 01 75</small>
+                        </span>
+                        <i class="fas fa-arrow-right cta-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-big" aria-hidden="true">ICONIC</div>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="assets/iconic.png" alt="Iconic" class="footer-logo">
+                    <p data-i18n="footer.tag">Social media & creative agency in Türkiye.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.links">Quick links</h3>
+                    <ul>
+                        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                        <li><a href="#process" data-i18n="nav.process">Process</a></li>
+                        <li><a href="#about" data-i18n="nav.about">About</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.contact">Contact</h3>
+                    <p><a href="tel:+905013450175" dir="ltr">+90 501 345 01 75</a></p>
+                    <p><a href="https://www.instagram.com/iconic_turkiye" target="_blank" rel="noopener">@iconic_turkiye</a></p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/iconic_turkiye" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/905013450175" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">2026</span> Iconic Türkiye. <span data-i18n="footer.rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/905013450175" class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <button class="scroll-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Iconic Türkiye - Social Media Marketing & Creative Agency",
+  "short_name": "Iconic",
+  "description": "Not just media... it's Iconic. Social media, design, video, web & apps from Türkiye.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0806",
+  "theme_color": "#0a0806",
+  "icons": [
+    { "src": "assets/logo.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ],
+  "categories": ["business", "marketing", "design"],
+  "lang": "tr"
+}
