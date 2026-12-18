@@ -460,41 +460,9 @@ a.service-card { display: block; text-decoration: none; color: inherit; }
 .section-header.reveal.visible .section-title { filter: none; letter-spacing: -.02em; opacity: 1; }
 html[lang="ar"] .section-header.reveal .section-title { letter-spacing: 0; }
 
-/* ---------- Hero camera HUD ---------- */
-.hud { position: absolute; inset: 96px 28px 28px; pointer-events: none; z-index: 1; direction: ltr; }
-.hud-c { position: absolute; width: 36px; height: 36px; border: 2px solid rgba(232,194,127,.6); opacity: 0; transition: opacity .6s, transform 1s var(--ease); transition-delay: 1.5s; }
-.hud-c.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; transform: translate(-30px, -30px); }
-.hud-c.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; transform: translate(30px, -30px); }
-.hud-c.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; transform: translate(-30px, 30px); }
-.hud-c.br { bottom: 0; right: 0; border-left: 0; border-top: 0; transform: translate(30px, 30px); }
-.loaded .hud-c { opacity: 1; transform: none; }
-.hud-rec, .hud-meta { position: absolute; font: 600 .72rem/1 'Poppins', sans-serif; letter-spacing: .16em; opacity: 0; transition: opacity .8s 2s; }
-.loaded .hud-rec, .loaded .hud-meta { opacity: .85; }
-.hud-rec { top: 12px; left: 50px; display: flex; align-items: center; gap: .55rem; color: var(--text); }
-.hud-meta { bottom: 12px; right: 50px; color: var(--muted); }
 .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 10px #ff3b3b; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .timecode { font-variant-numeric: tabular-nums; color: var(--gold-2); }
-.hud-af { position: absolute; width: 74px; height: 52px; margin: -26px 0 0 -37px; opacity: 0; transition: opacity .6s 2.2s;
-    background:
-        linear-gradient(currentColor, currentColor) top left / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) top left / 2px 12px no-repeat,
-        linear-gradient(currentColor, currentColor) top right / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) top right / 2px 12px no-repeat,
-        linear-gradient(currentColor, currentColor) bottom left / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 2px 12px no-repeat,
-        linear-gradient(currentColor, currentColor) bottom right / 12px 2px no-repeat, linear-gradient(currentColor, currentColor) bottom right / 2px 12px no-repeat;
-    animation: afHunt 10s var(--ease) infinite; }
-.loaded .hud-af { opacity: 1; }
-@keyframes afHunt {
-    0%   { left: 18%; top: 34%; color: rgba(255,255,255,.7); transform: scale(1.35); }
-    7%   { color: #3ddc84; transform: scale(1); }
-    30%  { left: 18%; top: 34%; color: #3ddc84; transform: scale(1); }
-    38%  { left: 80%; top: 66%; color: rgba(255,255,255,.7); transform: scale(1.35); }
-    45%  { color: #3ddc84; transform: scale(1); }
-    63%  { left: 80%; top: 66%; color: #3ddc84; transform: scale(1); }
-    71%  { left: 74%; top: 20%; color: rgba(255,255,255,.7); transform: scale(1.35); }
-    78%  { color: #3ddc84; transform: scale(1); }
-    93%  { left: 74%; top: 20%; color: #3ddc84; transform: scale(1); }
-    100% { left: 18%; top: 34%; color: rgba(255,255,255,.7); transform: scale(1.35); }
-}
 
 /* ---------- Scroll-lit paragraph & word-by-word titles ---------- */
 .scrub .w { color: rgba(245,241,234,.14); transition: color .35s; }
@@ -566,12 +534,6 @@ html[lang="ar"] .wa-copy { font-family: 'Cairo', sans-serif; }
 [dir="rtl"] .wa-go-arrow { transform: scaleX(-1); }
 .wa-float { cursor: pointer; }
 
-@media (max-width: 860px) {
-    .hud { inset: 84px 14px 16px; }
-    .hud-af { display: none; }
-    .hud-rec { left: 44px; } .hud-meta { right: 44px; font-size: .62rem; letter-spacing: .1em; }
-    .hud-c { width: 24px; height: 24px; }
-}
 @media (max-width: 420px) {
     .wa-actions { grid-template-columns: 1fr; }
     .wa-copy { justify-content: center; }
