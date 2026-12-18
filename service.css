@@ -13,7 +13,7 @@
 }
 .sp-grid-bg {
     position: absolute; inset: -60px; pointer-events: none; opacity: .5;
-    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(var(--fg-rgb),.05) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--fg-rgb),.05) 1px, transparent 1px);
     background-size: 60px 60px; animation: gridDrift 18s linear infinite;
     -webkit-mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 70%); mask-image: radial-gradient(ellipse at 60% 45%, #000 20%, transparent 70%);
 }
@@ -54,10 +54,10 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
     content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
     background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 45%);
 }
-.feat:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 30px 60px -25px rgba(0,0,0,.8); }
+.feat:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 30px 60px -25px rgba(var(--shadow-rgb),.6); }
 .feat:hover::before { opacity: 1; }
 .feat .vf { --b: var(--accent); }
-.feat-num { position: absolute; top: 1.3rem; right: 1.5rem; font-size: 2.6rem; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); transition: -webkit-text-stroke-color .4s; }
+.feat-num { position: absolute; top: 1.3rem; right: 1.5rem; font-size: 2.6rem; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(var(--fg-rgb),.14); transition: -webkit-text-stroke-color .4s; }
 [dir="rtl"] .feat-num { right: auto; left: 1.5rem; }
 .feat:hover .feat-num { -webkit-text-stroke-color: var(--accent); }
 .feat-icon {
@@ -100,7 +100,7 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
    Hero visuals (one per service)
    ========================================================== */
 .v { position: relative; width: 100%; height: 100%; direction: ltr; }
-.glass { background: rgba(20,16,11,.78); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+.glass { background: rgba(var(--glass-rgb),.78); backdrop-filter: blur(10px); border: 1px solid rgba(var(--fg-rgb),.12); box-shadow: 0 14px 34px rgba(var(--shadow-rgb),.45); }
 @keyframes chipFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 /* ---- Social: a live phone feed ---- */
@@ -134,7 +134,7 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
 .vs-act { display: flex; gap: 10px; padding: 6px 2px 4px; font-size: .8rem; color: rgba(255,255,255,.8); }
 .vs-act .fa-heart { color: #e1306c; }
 .vs-act .fa-bookmark { margin-left: auto; }
-.vs-chip { position: absolute; display: flex; align-items: center; gap: .45rem; padding: .55rem .95rem; border-radius: 14px; font-weight: 700; font-size: .86rem; background: rgba(20,16,11,.82); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 34px rgba(0,0,0,.5); animation: chipFloat 5s ease-in-out infinite; z-index: 2; }
+.vs-chip { position: absolute; display: flex; align-items: center; gap: .45rem; padding: .55rem .95rem; border-radius: 14px; font-weight: 700; font-size: .86rem; background: rgba(var(--glass-rgb),.82); backdrop-filter: blur(10px); border: 1px solid rgba(var(--fg-rgb),.12); box-shadow: 0 14px 34px rgba(var(--shadow-rgb),.45); animation: chipFloat 5s ease-in-out infinite; z-index: 2; }
 .vs-chip i { color: var(--accent); }
 .vs-chip.c1 { top: 12%; right: 0; }
 .vs-chip.c2 { bottom: 20%; left: 0; animation-delay: -1.7s; }
@@ -146,9 +146,9 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
 
 /* ---- Branding: a logo drawn on construction guides ---- */
 .vb-board {
-    position: absolute; inset: 4% 6% 24% 6%; border-radius: 22px; border: 1px dashed rgba(255,255,255,.14);
-    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size: 22px 22px; background-color: rgba(255,255,255,.015);
+    position: absolute; inset: 4% 6% 24% 6%; border-radius: 22px; border: 1px dashed rgba(var(--fg-rgb),.18);
+    background-image: linear-gradient(rgba(var(--fg-rgb),.045) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--fg-rgb),.045) 1px, transparent 1px);
+    background-size: 22px 22px; background-color: rgba(var(--fg-rgb),.02);
 }
 .vb-mark { position: absolute; inset: 6%; width: 88%; height: 88%; overflow: visible; }
 .vb-guides * { fill: none; stroke: color-mix(in srgb, var(--accent) 55%, transparent); stroke-width: .6; stroke-dasharray: 520; stroke-dashoffset: 520; animation: drawGuide 9s ease-in-out infinite; }
@@ -166,7 +166,7 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
 .vb-swatches span:nth-child(3) { color: #111; }
 .vb-swatches span:nth-child(2) { animation-delay: .12s; } .vb-swatches span:nth-child(3) { animation-delay: .24s; } .vb-swatches span:nth-child(4) { animation-delay: .36s; }
 @keyframes swatchIn { 0%, 52% { opacity: 0; transform: translateY(24px); } 58%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
-.vb-type { position: absolute; top: 0; right: 0; padding: .7rem 1rem; border-radius: 16px; text-align: center; min-width: 96px; background: rgba(20,16,11,.82); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 34px rgba(0,0,0,.5); animation: chipFloat 6s ease-in-out infinite; }
+.vb-type { position: absolute; top: 0; right: 0; padding: .7rem 1rem; border-radius: 16px; text-align: center; min-width: 96px; background: rgba(var(--glass-rgb),.82); backdrop-filter: blur(10px); border: 1px solid rgba(var(--fg-rgb),.12); box-shadow: 0 14px 34px rgba(var(--shadow-rgb),.45); animation: chipFloat 6s ease-in-out infinite; }
 .vb-aa { display: block; font-size: 2.3rem; font-weight: 800; line-height: 1.1; color: var(--gold-2); transition: opacity .25s, transform .25s; }
 .vb-aa.swap { opacity: 0; transform: translateY(-8px); }
 .vb-font { font-size: .7rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
@@ -229,7 +229,7 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
 .vw-cursor { position: absolute; left: 70%; top: 85%; color: #fff; font-size: 1rem; opacity: 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
 .v-web.st9 .vw-cursor { animation: cursorClick 2.4s var(--ease) forwards; }
 @keyframes cursorClick { 0% { opacity: 0; left: 70%; top: 85%; } 15% { opacity: 1; } 60% { left: 26%; top: 56%; transform: scale(1); } 70% { transform: scale(.75); } 80% { transform: scale(1); } 100% { left: 26%; top: 56%; opacity: 1; } }
-.vw-score { position: absolute; right: 4%; bottom: 0; width: 100px; padding: .8rem .6rem; border-radius: 18px; display: grid; place-items: center; gap: .1rem; background: rgba(20,16,11,.82); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 34px rgba(0,0,0,.5); animation: chipFloat 5s ease-in-out infinite; }
+.vw-score { position: absolute; right: 4%; bottom: 0; width: 100px; padding: .8rem .6rem; border-radius: 18px; display: grid; place-items: center; gap: .1rem; background: rgba(var(--glass-rgb),.82); backdrop-filter: blur(10px); border: 1px solid rgba(var(--fg-rgb),.12); box-shadow: 0 14px 34px rgba(var(--shadow-rgb),.45); animation: chipFloat 5s ease-in-out infinite; }
 .vw-score svg { width: 54px; height: 54px; transform: rotate(-90deg); grid-area: 1 / 1; }
 .vw-score circle { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 3; }
 .vw-score .arc { stroke: #3ddc84; stroke-linecap: round; stroke-dasharray: 94.25; stroke-dashoffset: 94.25; animation: scoreArc 4.5s var(--ease) infinite; }
@@ -265,12 +265,12 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
 .va-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); animation: dotOn 9s infinite; }
 .va-dots i:nth-child(2) { animation-delay: 3s; } .va-dots i:nth-child(3) { animation-delay: 6s; }
 @keyframes dotOn { 0%, 30% { width: 16px; background: var(--accent); } 34%, 100% { width: 6px; background: rgba(255,255,255,.3); } }
-.va-notif { position: absolute; top: 2%; right: 0; z-index: 4; display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; border-radius: 16px; background: rgba(20,16,11,.85); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 34px rgba(0,0,0,.5); animation: notifDrop 6s var(--ease) infinite; }
+.va-notif { position: absolute; top: 2%; right: 0; z-index: 4; display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; border-radius: 16px; background: rgba(var(--glass-rgb),.85); backdrop-filter: blur(10px); border: 1px solid rgba(var(--fg-rgb),.12); box-shadow: 0 14px 34px rgba(var(--shadow-rgb),.45); animation: notifDrop 6s var(--ease) infinite; }
 .va-ic { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); flex: none; }
 .va-notif b { display: block; font-size: .78rem; }
 .va-notif small { font-size: .68rem; color: var(--muted); }
 @keyframes notifDrop { 0%, 8% { opacity: 0; transform: translateY(-24px) scale(.95); } 14%, 62% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: translateY(-12px); } }
-.va-store { position: absolute; bottom: 4%; right: 0; display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem; border-radius: 14px; font-size: 1.1rem; background: rgba(20,16,11,.82); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 34px rgba(0,0,0,.5); animation: chipFloat 5s -2s ease-in-out infinite; z-index: 4; }
+.va-store { position: absolute; bottom: 4%; right: 0; display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem; border-radius: 14px; font-size: 1.1rem; background: rgba(var(--glass-rgb),.82); backdrop-filter: blur(10px); border: 1px solid rgba(var(--fg-rgb),.12); box-shadow: 0 14px 34px rgba(var(--shadow-rgb),.45); animation: chipFloat 5s -2s ease-in-out infinite; z-index: 4; }
 .va-store span { font-size: .75rem; color: var(--gold-2); letter-spacing: .1em; }
 
 /* ---- Ads: targeting radar + results ---- */
@@ -285,7 +285,7 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
 @keyframes dotPing { 0% { transform: translate(-50%, -50%) scale(0); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); } 10% { transform: translate(-50%, -50%) scale(1.5); } 22% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 14px transparent; } 100% { transform: translate(-50%, -50%) scale(1); opacity: .35; } }
 .vd-target { position: absolute; left: 52%; top: 44%; color: #fff; font-size: 1.6rem; transform: translate(-50%, -50%); animation: targetLock 4s infinite; }
 @keyframes targetLock { 0%, 40% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); } 55%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; } }
-.vd-panel { position: absolute; right: 0; bottom: 2%; width: 58%; padding: 16px; border-radius: 18px; background: rgba(20,16,11,.85); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+.vd-panel { position: absolute; right: 0; bottom: 2%; width: 58%; padding: 16px; border-radius: 18px; background: rgba(var(--glass-rgb),.85); backdrop-filter: blur(10px); border: 1px solid rgba(var(--fg-rgb),.12); box-shadow: 0 20px 50px rgba(0,0,0,.55); }
 .vd-head { display: flex; justify-content: space-between; align-items: baseline; }
 .vd-head span { font-size: .75rem; letter-spacing: .16em; color: var(--muted); }
 .vd-roas { font-size: 1.9rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -311,4 +311,9 @@ html[lang="ar"] .sp-intro .scrub { line-height: 1.6; letter-spacing: 0; }
     .sp-intro { padding: 4rem 0 3rem; }
     .vs-chip, .va-notif, .va-store, .vb-type, .vw-score { font-size: .75rem; transform: scale(.9); }
     .vw-code { font-size: .5rem; }
+}
+
+/* Device mock-ups stay dark in both themes, like real screens */
+.vs-phone, .va-phone, .vw-browser, .vv-frame, .vv-timeline {
+    color: #f5f1ea; --muted: #a89f92; --line: rgba(255, 255, 255, 0.09);
 }

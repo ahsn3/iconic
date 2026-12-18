@@ -10,7 +10,7 @@ const I18N = {
         'hero.title1': 'We make brands',
         'hero.words': ['iconic', 'viral', 'unforgettable', 'grow'],
         'hero.desc': 'Social media, design, video, websites and apps — crafted in Türkiye for brands that refuse to blend in.',
-        'hero.cta1': 'Start your project', 'hero.cta2': 'Our services',
+        'hero.cta1': 'See our services', 'hero.cta2': 'Contact us',
         'services.eyebrow': 'What we do', 'services.title': 'Our Services',
         'services.subtitle': 'Everything your brand needs to own the feed — under one roof.',
         's1.title': 'Social Media Marketing', 's1.desc': 'Strategy, content calendars, community management and paid campaigns that grow real audiences.',
@@ -45,7 +45,7 @@ const I18N = {
         'hero.title1': 'Markaları',
         'hero.words': ['ikonik yapıyoruz', 'viral yapıyoruz', 'unutulmaz yapıyoruz', 'büyütüyoruz'],
         'hero.desc': 'Sosyal medya, tasarım, video, web sitesi ve mobil uygulama — kalabalıkta kaybolmak istemeyen markalar için Türkiye\'den.',
-        'hero.cta1': 'Projene başla', 'hero.cta2': 'Hizmetlerimiz',
+        'hero.cta1': 'Hizmetlerimizi görün', 'hero.cta2': 'Bize ulaşın',
         'services.eyebrow': 'Neler yapıyoruz', 'services.title': 'Hizmetlerimiz',
         'services.subtitle': 'Markanızın akışta öne çıkması için gereken her şey — tek çatı altında.',
         's1.title': 'Sosyal Medya Yönetimi', 's1.desc': 'Strateji, içerik takvimi, topluluk yönetimi ve gerçek kitle büyüten reklam kampanyaları.',
@@ -80,7 +80,7 @@ const I18N = {
         'hero.title1': 'نجعل علامتك',
         'hero.words': ['أيقونية', 'منتشرة', 'لا تُنسى', 'تنمو'],
         'hero.desc': 'سوشيال ميديا، تصميم، فيديو، مواقع وتطبيقات — من تركيا لعلامات تجارية ترفض أن تكون عادية.',
-        'hero.cta1': 'ابدأ مشروعك', 'hero.cta2': 'خدماتنا',
+        'hero.cta1': 'شاهد خدماتنا', 'hero.cta2': 'تواصل معنا',
         'services.eyebrow': 'ماذا نقدم', 'services.title': 'خدماتنا',
         'services.subtitle': 'كل ما تحتاجه علامتك لتتصدر المشهد — تحت سقف واحد.',
         's1.title': 'التسويق عبر السوشيال ميديا', 's1.desc': 'استراتيجية، خطط محتوى، إدارة المجتمع وحملات ممولة تبني جمهوراً حقيقياً.',
@@ -174,6 +174,7 @@ function setLang(lang) {
     const go = $('#waGo'); if (go) go.href = waUrl();
 
     try { localStorage.setItem('iconic-lang', lang); } catch (e) {}
+    positionLangPill();
     if ($('#rotator')) startRotator();
     renderService(lang);
     $$('.scrub').forEach(splitWords);
@@ -405,7 +406,7 @@ function initNav() {
         menu.classList.remove('active');
         document.body.style.overflow = '';
     }));
-    $$('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    $$('.lang-btn').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
 
     if (!document.body.classList.contains('service-page')) {
         const links = $$('.nav-link');
@@ -709,6 +710,84 @@ function initVisual(slug) {
     }
 }
 
+/* ---------------- Language switch: pill slides, text pulls out of / back into focus ---------------- */
+let pillReady = false;
+function positionLangPill() {
+    const sw = $('.language-switcher'), pill = $('.lang-pill'), btn = $('.lang-btn.active');
+    if (!sw || !pill || !btn) return;
+    sw.classList.add('has-pill');
+    if (!pillReady) pill.classList.add('no-anim');
+    pill.style.left = btn.offsetLeft + 'px';
+    pill.style.width = btn.offsetWidth + 'px';
+    if (!pillReady) { void pill.offsetWidth; pill.classList.remove('no-anim'); pillReady = true; }
+}
+
+let langBusy = false;
+function switchLang(lang) {
+    if (lang === currentLang || langBusy) return;
+    if (reduceMotion) { setLang(lang); return; }
+    langBusy = true;
+    const body = document.body;
+    // a soft light flare sweeps across in the reading direction of the new language
+    const flare = document.createElement('div');
+    flare.className = 'lang-flare' + (lang === 'ar' ? ' rev' : '');
+    body.appendChild(flare);
+    flare.addEventListener('animationend', () => flare.remove());
+    body.classList.add('lang-fx', 'lang-out');
+    // slide the pill right away, before the text swaps
+    const target = $(`.lang-btn[data-lang="${lang}"]`), pill = $('.lang-pill');
+    if (target && pill) { pill.style.left = target.offsetLeft + 'px'; pill.style.width = target.offsetWidth + 'px'; }
+    setTimeout(() => {
+        setLang(lang);
+        body.classList.remove('lang-out');
+        body.classList.add('lang-in');
+        setTimeout(() => { body.classList.remove('lang-in', 'lang-fx'); langBusy = false; }, 560);
+    }, 260);
+}
+
+/* ---------------- Light / dark theme ---------------- */
+function applyTheme(theme) {
+    const root = document.documentElement;
+    if (theme === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'light' ? '#f6f1e8' : '#0a0806';
+    try { localStorage.setItem('iconic-theme', theme); } catch (e) {}
+}
+
+function initTheme() {
+    const btn = $('.theme-toggle');
+    if (!btn) return;
+    applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    btn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        const r = btn.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+
+        if (reduceMotion || !document.startViewTransition) {
+            document.documentElement.classList.add('theme-fade');
+            applyTheme(next);
+            setTimeout(() => document.documentElement.classList.remove('theme-fade'), 650);
+            return;
+        }
+        // The new theme opens through a rotating hexagon — the same shutter shape as the logo
+        const vt = document.startViewTransition(() => applyTheme(next));
+        vt.ready.then(() => {
+            const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+            const R = far / Math.cos(Math.PI / 6) * 1.05;             // hexagon must fully cover the screen
+            const hex = (rad, rot) => 'polygon(' + Array.from({ length: 6 }, (_, i) => {
+                const a = (i / 6) * Math.PI * 2 + rot;
+                return `${(x + rad * Math.cos(a)).toFixed(1)}px ${(y + rad * Math.sin(a)).toFixed(1)}px`;
+            }).join(', ') + ')';
+            const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+            const frames = Array.from({ length: 25 }, (_, i) => {
+                const k = i / 24, e = ease(k);
+                return { clipPath: hex(Math.max(0.5, R * e), (1 - e) * -Math.PI * 0.9) };
+            });
+            document.documentElement.animate(frames, { duration: 950, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+        });
+    });
+}
+
 /* ---------------- Boot ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
     const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
@@ -723,4 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initTimecodes();
     initParticles();
     initAboutShutter();
+    initTheme();
+    window.addEventListener('resize', positionLangPill);
+    if (document.fonts) document.fonts.ready.then(positionLangPill);
 });

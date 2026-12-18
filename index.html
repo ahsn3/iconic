@@ -8,6 +8,7 @@
     <meta name="keywords" content="sosyal medya ajansı, dijital pazarlama, reklam ajansı türkiye, social media agency turkey, graphic design, web development, video production, iconic">
     <meta name="author" content="Iconic Türkiye">
     <meta name="theme-color" content="#0a0806">
+    <script>try{if(localStorage.getItem("iconic-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 
     <link rel="icon" href="favicon.ico">
     <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
@@ -75,10 +76,14 @@
                 <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
                 <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <div class="language-switcher">
-                <button class="lang-btn" data-lang="tr">TR</button>
-                <button class="lang-btn" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="ar">ع</button>
+            <div class="nav-actions">
+                <div class="language-switcher">
+                    <span class="lang-pill" aria-hidden="true"></span>
+                    <button class="lang-btn" data-lang="tr">TR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ar">ع</button>
+                </div>
+                <button class="theme-toggle" type="button" aria-label="Light / dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
             </div>
         </div>
     </nav>
@@ -104,8 +109,8 @@
                 Social media, design, video, websites and apps — crafted in Türkiye for brands that refuse to blend in.
             </p>
             <div class="hero-buttons reveal-up" style="--d:1.05s">
-                <a href="#contact" class="btn btn-primary"><span data-i18n="hero.cta1">Start your project</span> <i class="fas fa-arrow-right"></i></a>
-                <a href="#services" class="btn btn-secondary" data-i18n="hero.cta2">Our services</a>
+                <a href="#services" class="btn btn-primary"><span data-i18n="hero.cta1">See our services</span> <i class="fas fa-arrow-down"></i></a>
+                <a href="#contact" class="btn btn-secondary" data-i18n="hero.cta2">Contact us</a>
             </div>
         </div>
     </section>
