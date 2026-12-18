@@ -1,9 +1,6 @@
 /* ==========================================================
    ICONIC TÜRKİYE — interactions & animations
    ========================================================== */
-const PHONE = '905013450175';
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* ---------------- Translations ---------------- */
 const I18N = {
@@ -116,14 +113,47 @@ const I18N = {
 // Word that sits in the gold "iconic?" spot of the CTA title, per language
 const CTA_WORD = { en: 'iconic?', tr: 'hazır mısınız?', ar: 'أيقونية؟' };
 
+// Strings used by the service pages, the cards and the WhatsApp popup
+Object.assign(I18N.en, {
+    'card.explore': 'Explore', 'sp.back': 'All services', 'sp.included': 'What\'s included', 'sp.includedTitle': 'Everything you get',
+    'sp.cta': 'Talk to us on WhatsApp', 'sp.others': 'Explore other services', 'sp.ctaTitle': 'Let\'s make it iconic',
+    'sp.ctaSub': 'Tell us about your project — we\'ll reply fast.',
+    'wa.title': 'Let\'s talk on WhatsApp', 'wa.sub': 'We usually reply within minutes.', 'wa.contact': 'Contact now', 'wa.copy': 'Copy', 'wa.copied': 'Copied!'
+});
+Object.assign(I18N.tr, {
+    'card.explore': 'Keşfet', 'sp.back': 'Tüm hizmetler', 'sp.included': 'Neler dahil', 'sp.includedTitle': 'Alacağınız her şey',
+    'sp.cta': 'WhatsApp\'tan konuşalım', 'sp.others': 'Diğer hizmetlerimiz', 'sp.ctaTitle': 'Hadi ikonik yapalım',
+    'sp.ctaSub': 'Projenizi anlatın — hızlıca dönüş yapalım.',
+    'wa.title': 'WhatsApp\'tan konuşalım', 'wa.sub': 'Genellikle birkaç dakika içinde yanıt veriyoruz.', 'wa.contact': 'Şimdi yaz', 'wa.copy': 'Kopyala', 'wa.copied': 'Kopyalandı!'
+});
+Object.assign(I18N.ar, {
+    'card.explore': 'اكتشف', 'sp.back': 'كل الخدمات', 'sp.included': 'ماذا يشمل', 'sp.includedTitle': 'كل ما تحصل عليه',
+    'sp.cta': 'تحدث معنا على واتساب', 'sp.others': 'خدمات أخرى', 'sp.ctaTitle': 'لنجعلها أيقونية',
+    'sp.ctaSub': 'أخبرنا عن مشروعك — وسنرد بسرعة.',
+    'wa.title': 'لنتحدث على واتساب', 'wa.sub': 'عادةً نرد خلال دقائق.', 'wa.contact': 'تواصل الآن', 'wa.copy': 'نسخ', 'wa.copied': 'تم النسخ!'
+});
+
+const PHONE = '905013450175';
+const PHONE_PRETTY = '+90 501 345 01 75';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
 let currentLang = 'en';
-let rotatorTimer = null, rotatorRun = 0;
 
 function detectLang() {
-    const saved = localStorage.getItem('iconic-lang');
-    if (saved && I18N[saved]) return saved;
+    try {
+        const saved = localStorage.getItem('iconic-lang');
+        if (saved && I18N[saved]) return saved;
+    } catch (e) {}
     const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
     return I18N[nav] ? nav : 'en';
+}
+
+function waUrl() {
+    return `https://wa.me/${PHONE}?text=${encodeURIComponent(I18N[currentLang]['contact.waMsg'])}`;
 }
 
 function setLang(lang) {
@@ -131,28 +161,41 @@ function setLang(lang) {
     const dict = I18N[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-i18n]').forEach(el => {
+    $$('[data-i18n]').forEach(el => {
         const val = dict[el.dataset.i18n];
         if (typeof val === 'string') el.textContent = val;
     });
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-    document.querySelector('.cta-title .gold-text').textContent = CTA_WORD[lang];
+    $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    const gold = $('.contact .cta-title .gold-text');
+    if (gold) gold.textContent = CTA_WORD[lang];
     document.title = dict['meta.title'];
 
-    // Prefilled WhatsApp message in the chosen language
-    const wa = `https://wa.me/${PHONE}?text=${encodeURIComponent(dict['contact.waMsg'])}`;
-    document.querySelectorAll('#waLink, #waFloat').forEach(a => a.href = wa);
+    $$('[data-wa]').forEach(a => a.href = waUrl());
+    const go = $('#waGo'); if (go) go.href = waUrl();
 
     try { localStorage.setItem('iconic-lang', lang); } catch (e) {}
-    startRotator();
+    if ($('#rotator')) startRotator();
+    renderService(lang);
+    $$('.scrub').forEach(splitWords);
+    $$('.split').forEach(splitTitle);
+}
+
+/* Split helpers: words, never letters (Arabic letters must stay joined) */
+function splitWords(el) {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+}
+function splitTitle(el) {
+    el.innerHTML = el.textContent.trim().split(/\s+/)
+        .map((w, i) => `<span class="wm"><span class="wi" style="--i:${i}">${w}</span></span>`).join(' ');
 }
 
 /* ---------------- Rotating hero word ---------------- */
+let rotatorTimer = null, rotatorRun = 0;
 function startRotator() {
-    const el = document.getElementById('rotator');
+    const el = $('#rotator');
     const words = I18N[currentLang]['hero.words'];
     let i = 0;
-    const run = ++rotatorRun;          // cancels pending swaps from a previous language
+    const run = ++rotatorRun;
     el.classList.remove('out', 'in');
     el.textContent = words[0];
     clearInterval(rotatorTimer);
@@ -165,41 +208,49 @@ function startRotator() {
             el.textContent = words[i];
             el.classList.remove('out');
             el.classList.add('in');
-            void el.offsetWidth;            // restart transition
+            void el.offsetWidth;
             el.classList.remove('in');
         }, 350);
     }, 2600);
 }
 
-/* ---------------- Camera shutter (like the logo's aperture) ----------------
-   A gold disc with a dark hexagonal hole; each blade edge extends one side of
-   the hexagon out to the rim, giving the pinwheel look. `setOpen(r)` changes
-   the hole radius so the shutter really opens and closes. */
-function makeShutter(g, R) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const C = 50, N = 6;
+/* ---------------- Camera shutter ----------------
+   A disc with a hexagonal opening; each blade edge extends one side of the
+   hexagon out to the rim, giving the pinwheel look of the logo's aperture.
+   cut = true  → the opening is truly transparent (full-screen transition)
+   cut = false → the opening is filled dark (decorative, About section)    */
+function makeShutter(g, R, cut) {
+    const NS = 'http://www.w3.org/2000/svg', C = 50, N = 6;
     const mk = (tag, cls) => { const e = document.createElementNS(NS, tag); e.setAttribute('class', cls); g.appendChild(e); return e; };
-    const disc = mk('circle', 'disc');
-    disc.setAttribute('cx', C); disc.setAttribute('cy', C); disc.setAttribute('r', R);
-    const hole = mk('polygon', 'hole');
+    let disc, hole;
+    if (cut) { disc = mk('path', 'blades'); disc.setAttribute('fill-rule', 'evenodd'); }
+    else {
+        disc = mk('circle', 'disc'); disc.setAttribute('cx', C); disc.setAttribute('cy', C); disc.setAttribute('r', R);
+        hole = mk('polygon', 'hole');
+    }
     const edges = Array.from({ length: N }, () => mk('line', 'edge'));
+    const circle = `M${C - R},${C}a${R},${R} 0 1,0 ${2 * R},0a${R},${R} 0 1,0 ${-2 * R},0Z`;
 
-    function setOpen(r) {
-        r = Math.max(0.01, Math.min(R * 0.999, r));
+    function setOpen(r, rot = 0) {
+        r = Math.max(0.01, r);
         const pts = Array.from({ length: N }, (_, i) => {
-            const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+            const a = (i / N) * Math.PI * 2 - Math.PI / 2 + rot;
             return [C + r * Math.cos(a), C + r * Math.sin(a)];
         });
-        hole.setAttribute('points', pts.map(p => p.join(',')).join(' '));
+        const poly = pts.map(p => p.map(v => v.toFixed(3)).join(',')).join(' ');
+        if (cut) disc.setAttribute('d', circle + 'M' + poly.replace(/ /g, 'L') + 'Z');
+        else hole.setAttribute('points', poly);
         pts.forEach((p, i) => {
-            const q = pts[(i + 1) % N];
+            const q = pts[(i + 1) % N], e = edges[i];
+            const fx = q[0] - C, fy = q[1] - C;
+            if (fx * fx + fy * fy >= R * R) {           // fully open: hide this edge
+                ['x1', 'x2'].forEach(k => e.setAttribute(k, q[0])); ['y1', 'y2'].forEach(k => e.setAttribute(k, q[1]));
+                return;
+            }
             let dx = q[0] - p[0], dy = q[1] - p[1];
             const len = Math.hypot(dx, dy); dx /= len; dy /= len;
-            // ray from q along (dx,dy) until it hits the rim
-            const fx = q[0] - C, fy = q[1] - C;
             const b = fx * dx + fy * dy, c = fx * fx + fy * fy - R * R;
             const t = -b + Math.sqrt(b * b - c);
-            const e = edges[i];
             e.setAttribute('x1', p[0]); e.setAttribute('y1', p[1]);
             e.setAttribute('x2', q[0] + dx * t); e.setAttribute('y2', q[1] + dy * t);
         });
@@ -207,91 +258,172 @@ function makeShutter(g, R) {
     return { setOpen };
 }
 
-function animateValue(from, to, dur, onUpdate, done) {
+function animateValue(from, to, dur, onUpdate, done, ease = k => 1 - Math.pow(1 - k, 4)) {
     const t0 = performance.now();
-    const ease = k => 1 - Math.pow(1 - k, 4);
     (function step(now) {
         const k = Math.min(1, (now - t0) / dur);
-        onUpdate(from + (to - from) * ease(k));
+        onUpdate(from + (to - from) * ease(k), k);
         if (k < 1) requestAnimationFrame(step); else if (done) done();
     })(t0);
 }
 
-function initAboutShutter() {
-    const g = document.getElementById('aboutShutter');
-    if (!g) return;
-    const sh = makeShutter(g, 36);
-    sh.setOpen(10);
-    if (reduceMotion) return;
-    // gently "breathe" open and closed while visible
-    let visible = false, t0 = performance.now();
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(g.closest('svg'));
-    function loop() {
-        if (!visible) return;
-        const t = (performance.now() - t0) / 1000;
-        sh.setOpen(13 + Math.sin(t * 1.1) * 9);
-        requestAnimationFrame(loop);
-    }
+/* ---------------- Page shutter: open on arrival, close on leaving ---------------- */
+const SO_R = 72, SO_OPEN = SO_R * 1.17;
+let pageShutter = null;
+
+function shutterTo(from, to, dur, done, ease) {
+    animateValue(from, to, dur, r => pageShutter.setOpen(r, (1 - r / SO_OPEN) * 1.05), done, ease);
 }
 
-/* ---------------- Preloader ---------------- */
-function runPreloader() {
-    const pre = document.querySelector('.preloader');
-    const count = document.getElementById('loadCount');
-    const shutter = makeShutter(document.getElementById('preShutter'), 44);
-    shutter.setOpen(0);
-    let n = 0;
-    const finish = () => {
-        count.textContent = '100';
-        if (!reduceMotion) animateValue(14, 44, 650, r => shutter.setOpen(r));
-        setTimeout(() => {
-            pre.classList.add('done');
-            document.body.classList.remove('is-loading');
-            document.body.classList.add('loaded');
-        }, reduceMotion ? 0 : 550);
+function initPageShutter() {
+    const overlay = $('.shutter-overlay');
+    pageShutter = makeShutter($('#soShutter'), SO_R, true);
+    pageShutter.setOpen(0, 1.05);
+
+    let fromNav = false;
+    try { fromNav = sessionStorage.getItem('iconic-nav') === '1'; sessionStorage.removeItem('iconic-nav'); } catch (e) {}
+
+    const reveal = () => {
+        document.body.classList.remove('is-loading');
+        if (location.hash) {
+            const t = document.querySelector(location.hash);
+            if (t) t.scrollIntoView({ behavior: 'instant' });
+        }
+        document.body.classList.add('loaded');
     };
-    if (reduceMotion) return finish();
-    const tick = setInterval(() => {
-        n = Math.min(100, n + Math.ceil(Math.random() * 9));
-        count.textContent = n;
-        shutter.setOpen(n * 0.14);
-        if (n >= 100) { clearInterval(tick); finish(); }
-    }, 28);
+    if (reduceMotion) { reveal(); overlay.classList.add('hidden'); return; }
+
+    if (fromNav) {
+        reveal();
+        setTimeout(() => shutterTo(0, SO_OPEN, 900, () => overlay.classList.add('hidden')), 120);
+    } else {
+        // First visit: shutter "focuses" — a small peek, a flicker, then it opens wide
+        setTimeout(() => shutterTo(0, 7, 700, null, k => 1 - Math.pow(1 - k, 3)), 250);
+        setTimeout(() => shutterTo(7, 3, 220), 1050);
+        setTimeout(() => {
+            reveal();
+            shutterTo(3, SO_OPEN, 1000, () => overlay.classList.add('hidden'));
+        }, 1350);
+    }
+
+    window.addEventListener('pageshow', e => {
+        if (e.persisted) { pageShutter.setOpen(SO_OPEN); overlay.classList.add('hidden'); }
+    });
 }
 
-/* ---------------- Navigation ---------------- */
+function leaveTo(href) {
+    if (reduceMotion) { location.href = href; return; }
+    try { sessionStorage.setItem('iconic-nav', '1'); } catch (e) {}
+    const overlay = $('.shutter-overlay');
+    overlay.classList.remove('hidden');
+    shutterTo(SO_OPEN, 0, 650, () => { location.href = href; }, k => k * k * (3 - 2 * k));
+}
+
+const samePage = (a, b) => a.replace(/(index)?(\.html)?$/, '') === b.replace(/(index)?(\.html)?$/, '');
+
+/* ---------------- Click routing: WhatsApp popup, hash scroll, page transitions ---------------- */
+function initLinks() {
+    document.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+        if (a.hasAttribute('data-wa')) {
+            e.preventDefault();
+            openWaModal(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
+            return;
+        }
+        if (a.target === '_blank') return;
+        const url = new URL(a.getAttribute('href'), location.href);
+        if (url.origin !== location.origin || !/^https?:|^file:/.test(url.protocol)) return;
+
+        if (samePage(url.pathname, location.pathname)) {
+            if (!url.hash) return;
+            const t = document.querySelector(url.hash);
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', url.hash); }
+            return;
+        }
+        e.preventDefault();
+        leaveTo(url.href);
+    });
+}
+
+/* ---------------- WhatsApp popup ---------------- */
+let waCloseTimer = null;
+function initWaModal() {
+    const m = $('#waModal');
+    if (!m) return;
+    $('#waNumber').innerHTML = [...PHONE_PRETTY]
+        .map((c, i) => c === ' ' ? '<span class="sp"></span>' : `<span class="dg" style="--i:${i}"><span>${c}</span></span>`).join('');
+    m.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeWaModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) closeWaModal(); });
+    const copy = $('#waCopy');
+    copy.addEventListener('click', () => {
+        const done = () => {
+            copy.classList.add('copied');
+            copy.querySelector('span').textContent = I18N[currentLang]['wa.copied'];
+            copy.querySelector('i').className = 'fas fa-check';
+            setTimeout(() => {
+                copy.classList.remove('copied');
+                copy.querySelector('span').textContent = I18N[currentLang]['wa.copy'];
+                copy.querySelector('i').className = 'far fa-copy';
+            }, 1800);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText('+' + PHONE).then(done, done); else done();
+    });
+}
+function openWaModal(x, y) {
+    const m = $('#waModal');
+    clearTimeout(waCloseTimer);
+    m.style.setProperty('--ox', x + 'px');
+    m.style.setProperty('--oy', y + 'px');
+    m.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('open')));
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => $('#waGo').focus({ preventScroll: true }), 400);
+}
+function closeWaModal() {
+    const m = $('#waModal');
+    m.classList.remove('open');
+    m.classList.add('closing');
+    document.body.style.overflow = '';
+    waCloseTimer = setTimeout(() => { m.hidden = true; m.classList.remove('closing'); }, 550);
+}
+
+/* ---------------- Navigation & scroll-linked effects ---------------- */
 function initNav() {
-    const hamburger = document.querySelector('.hamburger');
-    const menu = document.querySelector('.nav-menu');
-    const navbar = document.querySelector('.navbar');
+    const hamburger = $('.hamburger');
+    const menu = $('.nav-menu');
+    const navbar = $('.navbar');
     hamburger.addEventListener('click', () => {
         hamburger.classList.toggle('active');
         menu.classList.toggle('active');
         navbar.classList.remove('hide');
         document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
     });
-    document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+    $$('.nav-link').forEach(l => l.addEventListener('click', () => {
         hamburger.classList.remove('active');
         menu.classList.remove('active');
         document.body.style.overflow = '';
     }));
-    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    $$('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
-    // Active link highlighting
-    const links = [...document.querySelectorAll('.nav-link')];
-    const sectionObs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-        });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
+    if (!document.body.classList.contains('service-page')) {
+        const links = $$('.nav-link');
+        const sectionObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        $$('section[id]').forEach(s => sectionObs.observe(s));
+    }
 
-    // Scroll: navbar style, hide on scroll-down, progress bar, floating buttons, process line
-    const progress = document.querySelector('.scroll-progress');
-    const toTop = document.querySelector('.scroll-to-top');
-    const waFloat = document.getElementById('waFloat');
-    const processLine = document.querySelector('.process-line');
-    const steps = [...document.querySelectorAll('.step')];
+    const progress = $('.scroll-progress');
+    const toTop = $('.scroll-to-top');
+    const waFloat = $('#waFloat');
+    const processLine = $('.process-line');
+    const steps = $$('.step');
+    const scrubs = () => $$('.scrub');
+    const bignum = $('.sp-bignum');
     let lastY = 0, ticking = false;
 
     const onScroll = () => {
@@ -302,105 +434,118 @@ function initNav() {
         lastY = y;
         progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
         toTop.classList.toggle('show', y > 500);
-        waFloat.classList.toggle('show', y > 300);
+        if (waFloat) waFloat.classList.toggle('show', y > 300);
 
-        const r = processLine.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height + innerHeight * 0.25)));
-        processLine.style.setProperty('--p', p);
-        steps.forEach((s, i) => s.classList.toggle('lit', p >= (i / (steps.length - 1)) * 0.98 || (window.innerWidth <= 860 && s.getBoundingClientRect().top < innerHeight * 0.7)));
+        if (processLine) {
+            const r = processLine.getBoundingClientRect();
+            const p = clamp((innerHeight * 0.75 - r.top) / (r.height + innerHeight * 0.25), 0, 1);
+            processLine.style.setProperty('--p', p);
+            steps.forEach((s, i) => s.classList.toggle('lit',
+                p >= (i / (steps.length - 1)) * 0.98 || (innerWidth <= 860 && s.getBoundingClientRect().top < innerHeight * 0.7)));
+        }
+        // words light up one by one as the paragraph scrolls through the screen
+        scrubs().forEach(el => {
+            const r = el.getBoundingClientRect();
+            const p = clamp((innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.35), 0, 1);
+            const words = el.querySelectorAll('.w');
+            const n = Math.round(p * words.length);
+            words.forEach((w, i) => w.classList.toggle('on', i < n));
+        });
+        if (bignum) bignum.style.transform = `translateY(${y * 0.35}px)`;
         ticking = false;
     };
     window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    window.addEventListener('resize', onScroll);
     onScroll();
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
 /* ---------------- Scroll reveal & counters ---------------- */
+let revealObs;
 function initReveal() {
-    const obs = new IntersectionObserver(entries => {
+    revealObs = new IntersectionObserver(entries => {
         entries.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+            if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
         });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    $$('.reveal').forEach(el => revealObs.observe(el));
 
     const counterObs = new IntersectionObserver(entries => {
         entries.forEach(e => {
             if (!e.isIntersecting) return;
-            const el = e.target, target = +el.dataset.target, dur = 1800, t0 = performance.now();
-            const step = now => {
-                const k = Math.min(1, (now - t0) / dur);
-                el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-                if (k < 1) requestAnimationFrame(step);
-            };
-            reduceMotion ? (el.textContent = target) : requestAnimationFrame(step);
+            const el = e.target, target = +el.dataset.target;
+            if (reduceMotion) el.textContent = target;
+            else animateValue(0, target, 1800, v => el.textContent = Math.round(v), null, k => 1 - Math.pow(1 - k, 3));
             counterObs.unobserve(el);
         });
     }, { threshold: 0.6 });
-    document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
+    $$('.counter').forEach(c => counterObs.observe(c));
 }
 
-/* ---------------- Pointer effects: cursor, tilt, magnetic, glow ---------------- */
-function initPointer() {
-    if (!finePointer || reduceMotion) return;
-    document.body.classList.add('has-cursor');
-    const dot = document.querySelector('.cursor-dot');
-    const ring = document.querySelector('.cursor-ring');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    window.addEventListener('mousemove', e => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-    });
+/* ---------------- Marquee: always moving, speeds up & leans with your scroll ---------------- */
+function initMarquee() {
+    const track = $('.marquee-track');
+    if (!track || reduceMotion) return;
+    track.classList.add('js');
+    let x = 0, v = 0, lastY = scrollY, half = track.scrollWidth / 2, visible = true;
+    window.addEventListener('resize', () => { half = track.scrollWidth / 2; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(track.parentElement);
     (function loop() {
-        rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        const dy = scrollY - lastY; lastY = scrollY;
+        v += (dy - v) * 0.12;
+        if (visible) {
+            const dir = document.documentElement.dir === 'rtl' ? 1 : -1;
+            x += dir * (0.8 + Math.min(Math.abs(v) * 0.6, 30));
+            x = ((x % half) - half) % half;
+            const skew = clamp(-v * 0.35, -14, 14);
+            track.style.transform = `translate3d(${x}px,0,0) skewX(${skew}deg)`;
+        }
         requestAnimationFrame(loop);
     })();
-    document.querySelectorAll('a, button, .service-card').forEach(el => {
-        el.addEventListener('mouseenter', () => ring.classList.add('hover'));
-        el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
-    });
+}
 
-    // 3D tilt + spotlight
-    document.querySelectorAll('.tilt').forEach(card => {
+/* ---------------- Hover effects (mouse only): card tilt + spotlight, hero glow ---------------- */
+function initPointer() {
+    if (!finePointer || reduceMotion) return;
+    $$('.tilt').forEach(card => {
         card.addEventListener('mousemove', e => {
             const r = card.getBoundingClientRect();
             const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
             card.style.setProperty('--x', `${x * 100}%`);
             card.style.setProperty('--y', `${y * 100}%`);
-            card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-6px)`;
+            card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-8px)`;
         });
         card.addEventListener('mouseleave', () => { card.style.transform = ''; });
     });
-
-    // Magnetic buttons
-    document.querySelectorAll('.magnetic').forEach(btn => {
-        btn.addEventListener('mousemove', e => {
-            const r = btn.getBoundingClientRect();
-            const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-            btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
-        });
-        btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-
-    // Hero glow follows mouse
-    const hero = document.querySelector('.hero');
-    const glow = document.querySelector('.hero-glow');
-    hero.addEventListener('mousemove', e => {
+    const hero = $('.hero');
+    const glow = $('.hero-glow');
+    if (hero && glow) hero.addEventListener('mousemove', e => {
         const r = hero.getBoundingClientRect();
         glow.style.setProperty('--mx', `${(e.clientX - r.width / 2) * 0.15}px`);
         glow.style.setProperty('--my', `${(e.clientY - r.top - r.height / 2) * 0.15}px`);
     });
 }
 
+/* ---------------- Running camera timecodes (hero HUD, video page) ---------------- */
+function initTimecodes() {
+    const els = $$('.timecode');
+    if (!els.length) return;
+    const t0 = performance.now();
+    const pad = n => String(n).padStart(2, '0');
+    setInterval(() => {
+        const ms = performance.now() - t0, f = Math.floor(ms / 1000 * 25);
+        const s = Math.floor(f / 25), tc = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`;
+        els.forEach(el => el.textContent = tc);
+    }, 40);
+}
+
 /* ---------------- Gold particle field (hero) ---------------- */
 function initParticles() {
-    const canvas = document.getElementById('particles');
+    const canvas = $('#particles');
     if (!canvas || reduceMotion) return;
     const ctx = canvas.getContext('2d');
     const hero = canvas.parentElement;
     let w, h, dpr, parts = [], mouse = { x: -9999, y: -9999 }, running = true;
-
     function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         w = hero.clientWidth; h = hero.clientHeight;
@@ -415,15 +560,14 @@ function initParticles() {
     }
     hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
-    new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) draw(); }).observe(hero);
-
+    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) draw(); }).observe(hero);
     function draw() {
         if (!running) return;
         ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < parts.length; i++) {
             const p = parts[i];
             const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-            if (d < 120) { p.vx += dx / d * .05; p.vy += dy / d * .05; }
+            if (d < 120 && d > 0) { p.vx += dx / d * .05; p.vy += dy / d * .05; }
             p.vx *= .99; p.vy *= .99;
             p.x += p.vx + .02; p.y += p.vy - .05;
             if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
@@ -442,16 +586,141 @@ function initParticles() {
     }
     window.addEventListener('resize', resize);
     resize();
+    draw();
+}
+
+/* ---------------- About section shutter that breathes ---------------- */
+function initAboutShutter() {
+    const g = $('#aboutShutter');
+    if (!g) return;
+    const sh = makeShutter(g, 36, false);
+    sh.setOpen(10);
+    if (reduceMotion) return;
+    let visible = false;
+    const t0 = performance.now();
+    new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) loop(); }).observe(g.closest('svg'));
+    function loop() {
+        if (!visible) return;
+        const t = (performance.now() - t0) / 1000;
+        sh.setOpen(13 + Math.sin(t * 1.1) * 9, Math.sin(t * 0.55) * 0.5);
+        requestAnimationFrame(loop);
+    }
+}
+
+/* ---------------- Service pages ---------------- */
+let svcBuilt = false;
+function renderService(lang) {
+    const slug = document.body.dataset.service;
+    if (!slug || !window.SERVICES) return;
+    const list = window.SERVICES;
+    const idx = list.findIndex(s => s.slug === slug);
+    const s = list[idx], t = s.t[lang] || s.t.en;
+
+    if (!svcBuilt) {
+        svcBuilt = true;
+        document.body.style.setProperty('--accent', s.accent);
+        $('#spVisual').innerHTML = s.visual;
+        $('#spFeatures').innerHTML = t.f.map((_, i) => `
+            <article class="feat reveal tilt" style="--d:${(i % 3) * 0.08}s">
+                <span class="vf" aria-hidden="true"></span>
+                <span class="feat-num">0${i + 1}</span>
+                <div class="feat-icon"><i class="fas ${s.featIcons[i]}"></i></div>
+                <h3></h3><p></p>
+            </article>`).join('');
+        const others = list.map((o, i) => ({ o, i })).filter(x => x.i !== idx);
+        $('#spOthers').innerHTML = others.map(({ o, i }) => `
+            <li class="reveal" style="--d:${0}s"><a class="other-row" href="${o.slug}.html" style="--c:${o.accent}">
+                <span class="o-num">0${i + 1}</span>
+                <span class="o-icon"><i class="fas ${o.icon}"></i></span>
+                <span class="o-name" data-slug="${o.slug}"></span>
+                <i class="fas fa-arrow-right o-arrow"></i>
+            </a></li>`).join('');
+        initVisual(slug);
+    }
+    $('#spTitle').textContent = t.name;
+    $('#spTagline').textContent = t.tagline;
+    $('#spIntro').textContent = t.intro;
+    $$('#spFeatures .feat').forEach((el, i) => {
+        el.querySelector('h3').textContent = t.f[i][0];
+        el.querySelector('p').textContent = t.f[i][1];
+    });
+    $$('#spOthers .o-name').forEach(el => {
+        const o = list.find(x => x.slug === el.dataset.slug);
+        el.textContent = (o.t[lang] || o.t.en).name;
+    });
+    document.title = `${t.name} | Iconic Türkiye`;
+}
+
+function initVisual(slug) {
+    if (reduceMotion) return;
+    const root = $('#spVisual');
+    if (slug === 'social-media') {
+        const box = root.querySelector('.vs-hearts');
+        const likes = root.querySelector('.vs-likes');
+        let n = 12480;
+        setInterval(() => {
+            const h = document.createElement('i');
+            h.className = 'fas fa-heart vs-heart';
+            h.style.left = (55 + Math.random() * 35) + '%';
+            h.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+            h.style.setProperty('--s', (0.7 + Math.random() * 0.9).toFixed(2));
+            box.appendChild(h);
+            h.addEventListener('animationend', () => h.remove());
+            n += Math.floor(Math.random() * 7) + 1;
+            likes.textContent = n.toLocaleString('en-US');
+        }, 520);
+    }
+    if (slug === 'branding') {
+        const fonts = [['Poppins', 'Poppins'], ['Georgia, serif', 'Serif'], ['"Courier New", monospace', 'Mono'], ['Cairo, sans-serif', 'Cairo'], ['Impact, sans-serif', 'Display'], ['"Brush Script MT", cursive', 'Script']];
+        const aa = root.querySelector('.vb-aa'), name = root.querySelector('.vb-font');
+        let i = 0;
+        setInterval(() => {
+            i = (i + 1) % fonts.length;
+            aa.classList.add('swap');
+            setTimeout(() => { aa.style.fontFamily = fonts[i][0]; name.textContent = fonts[i][1]; aa.classList.remove('swap'); }, 250);
+        }, 1600);
+    }
+    if (slug === 'web') {
+        const code = root.querySelector('.vw-code');
+        const lines = [
+            '<span class="k">&lt;header&gt;</span>', '  <span class="t">&lt;nav</span> <span class="a">class</span>=<span class="s">"menu"</span><span class="t">/&gt;</span>',
+            '<span class="k">&lt;/header&gt;</span>', '<span class="k">&lt;section</span> <span class="a">id</span>=<span class="s">"hero"</span><span class="k">&gt;</span>',
+            '  <span class="t">&lt;h1&gt;</span>Your brand<span class="t">&lt;/h1&gt;</span>', '  <span class="t">&lt;button&gt;</span>Buy now<span class="t">&lt;/button&gt;</span>',
+            '<span class="k">&lt;/section&gt;</span>', '<span class="c">// cards.grid(3)</span>', '<span class="a">render</span>(<span class="s">products</span>);'
+        ];
+        let li = 0;
+        const tick = () => {
+            if (li === 0) { code.innerHTML = ''; root.querySelector('.v-web').className = 'v v-web'; }
+            if (li < lines.length) {
+                const div = document.createElement('div');
+                div.className = 'ln'; div.innerHTML = lines[li];
+                code.appendChild(div);
+                li++;
+                root.querySelector('.v-web').classList.add('st' + li);
+                setTimeout(tick, 420);
+            } else { li = 0; setTimeout(tick, 2600); }
+        };
+        tick();
+    }
+    if (slug === 'ads') {
+        const roas = root.querySelector('.vd-roas');
+        const run = () => animateValue(1, 4.8, 2600, v => roas.textContent = v.toFixed(1) + 'x', () => setTimeout(run, 2400));
+        run();
+    }
 }
 
 /* ---------------- Boot ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
     setLang(detectLang());
+    initPageShutter();
+    initLinks();
+    initWaModal();
     initNav();
     initReveal();
+    initMarquee();
     initPointer();
+    initTimecodes();
     initParticles();
     initAboutShutter();
-    runPreloader();
 });

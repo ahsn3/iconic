@@ -52,22 +52,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="is-loading">
+<body class="is-loading" data-base="">
 
-    <!-- Preloader: aperture opens -->
-    <div class="preloader" aria-hidden="true">
-        <div class="aperture">
-            <svg viewBox="0 0 100 100" class="aperture-svg">
-                <circle cx="50" cy="50" r="46" class="aperture-ring"/>
-                <g class="shutter" id="preShutter"></g>
-            </svg>
-        </div>
-        <div class="preloader-count"><span id="loadCount">0</span>%</div>
+    <!-- Full-screen camera shutter: opens on load, closes between pages -->
+    <div class="shutter-overlay" aria-hidden="true">
+        <svg class="so-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g id="soShutter"></g></svg>
     </div>
 
-    <!-- Custom cursor & scroll progress -->
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Navigation -->
@@ -96,6 +87,12 @@
     <section id="home" class="hero">
         <canvas id="particles" aria-hidden="true"></canvas>
         <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hud" aria-hidden="true">
+            <span class="hud-c tl"></span><span class="hud-c tr"></span><span class="hud-c bl"></span><span class="hud-c br"></span>
+            <div class="hud-rec"><span class="rec-dot"></span>REC <span class="timecode">00:00:00:00</span></div>
+            <div class="hud-meta">4K · 60FPS · f/1.8 · ISO 400</div>
+            <div class="hud-af"></div>
+        </div>
         <div class="hero-orbit" aria-hidden="true">
             <span class="orbit orbit-1"></span>
             <span class="orbit orbit-2"></span>
@@ -117,8 +114,8 @@
                 Social media, design, video, websites and apps — crafted in Türkiye for brands that refuse to blend in.
             </p>
             <div class="hero-buttons reveal-up" style="--d:1.05s">
-                <a href="#contact" class="btn btn-primary magnetic"><span data-i18n="hero.cta1">Start your project</span> <i class="fas fa-arrow-right"></i></a>
-                <a href="#services" class="btn btn-secondary magnetic" data-i18n="hero.cta2">Our services</a>
+                <a href="#contact" class="btn btn-primary"><span data-i18n="hero.cta1">Start your project</span> <i class="fas fa-arrow-right"></i></a>
+                <a href="#services" class="btn btn-secondary" data-i18n="hero.cta2">Our services</a>
             </div>
         </div>
         <a href="#marquee" class="scroll-hint" aria-label="Scroll"><span></span></a>
@@ -141,42 +138,54 @@
                 <p class="section-subtitle" data-i18n="services.subtitle">Everything your brand needs to own the feed — under one roof.</p>
             </div>
             <div class="services-grid">
-                <article class="service-card reveal tilt" style="--d:0s">
+                <a href="services/social-media.html" class="service-card reveal tilt" style="--d:0s">
+                    <span class="vf" aria-hidden="true"></span>
                     <span class="card-num">01</span>
                     <div class="service-icon"><i class="fas fa-hashtag"></i></div>
-                    <h3 data-i18n="s1.title">Social Media Marketing</h3>
-                    <p data-i18n="s1.desc">Strategy, content calendars, community management and paid campaigns that grow real audiences.</p>
-                </article>
-                <article class="service-card reveal tilt" style="--d:.08s">
+                    <h3 data-i18n="s1.title"></h3>
+                    <p data-i18n="s1.desc"></p>
+                    <span class="explore"><span data-i18n="card.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="services/branding.html" class="service-card reveal tilt" style="--d:0.08s">
+                    <span class="vf" aria-hidden="true"></span>
                     <span class="card-num">02</span>
                     <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
-                    <h3 data-i18n="s2.title">Branding & Graphic Design</h3>
-                    <p data-i18n="s2.desc">Logos, visual identities and scroll-stopping social graphics that make you instantly recognisable.</p>
-                </article>
-                <article class="service-card reveal tilt" style="--d:.16s">
+                    <h3 data-i18n="s2.title"></h3>
+                    <p data-i18n="s2.desc"></p>
+                    <span class="explore"><span data-i18n="card.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="services/video.html" class="service-card reveal tilt" style="--d:0.16s">
+                    <span class="vf" aria-hidden="true"></span>
                     <span class="card-num">03</span>
                     <div class="service-icon"><i class="fas fa-clapperboard"></i></div>
-                    <h3 data-i18n="s3.title">Video Production & Editing</h3>
-                    <p data-i18n="s3.desc">Reels, commercials, product films and event coverage — shot, cut and colour-graded in-house.</p>
-                </article>
-                <article class="service-card reveal tilt" style="--d:.24s">
+                    <h3 data-i18n="s3.title"></h3>
+                    <p data-i18n="s3.desc"></p>
+                    <span class="explore"><span data-i18n="card.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="services/web.html" class="service-card reveal tilt" style="--d:0.24s">
+                    <span class="vf" aria-hidden="true"></span>
                     <span class="card-num">04</span>
                     <div class="service-icon"><i class="fas fa-code"></i></div>
-                    <h3 data-i18n="s4.title">Website Development</h3>
-                    <p data-i18n="s4.desc">Fast, beautiful websites and e-commerce stores built to turn visitors into customers.</p>
-                </article>
-                <article class="service-card reveal tilt" style="--d:.32s">
+                    <h3 data-i18n="s4.title"></h3>
+                    <p data-i18n="s4.desc"></p>
+                    <span class="explore"><span data-i18n="card.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="services/apps.html" class="service-card reveal tilt" style="--d:0.32s">
+                    <span class="vf" aria-hidden="true"></span>
                     <span class="card-num">05</span>
                     <div class="service-icon"><i class="fas fa-mobile-screen"></i></div>
-                    <h3 data-i18n="s5.title">iOS & Android Apps</h3>
-                    <p data-i18n="s5.desc">Native and cross-platform mobile apps, from idea and design to App Store launch.</p>
-                </article>
-                <article class="service-card reveal tilt" style="--d:.4s">
+                    <h3 data-i18n="s5.title"></h3>
+                    <p data-i18n="s5.desc"></p>
+                    <span class="explore"><span data-i18n="card.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="services/ads.html" class="service-card reveal tilt" style="--d:0.4s">
+                    <span class="vf" aria-hidden="true"></span>
                     <span class="card-num">06</span>
                     <div class="service-icon"><i class="fas fa-bullseye"></i></div>
-                    <h3 data-i18n="s6.title">Ads & Performance</h3>
-                    <p data-i18n="s6.desc">Meta & Google ad campaigns with clear targeting, testing and reporting you can actually read.</p>
-                </article>
+                    <h3 data-i18n="s6.title"></h3>
+                    <p data-i18n="s6.desc"></p>
+                    <span class="explore"><span data-i18n="card.explore">Explore</span> <i class="fas fa-arrow-right"></i></span>
+                </a>
             </div>
         </div>
     </section>
@@ -272,7 +281,7 @@
                 <p class="cta-sub" data-i18n="contact.sub">No forms, no waiting. Message us directly and we'll get back to you fast.</p>
 
                 <div class="cta-actions">
-                    <a class="cta-card cta-whatsapp magnetic" id="waLink" href="https://wa.me/905013450175" target="_blank" rel="noopener">
+                    <a class="cta-card cta-whatsapp" data-wa href="https://wa.me/905013450175" target="_blank" rel="noopener">
                         <span class="cta-icon"><i class="fab fa-whatsapp"></i></span>
                         <span class="cta-text">
                             <strong data-i18n="contact.wa">Chat on WhatsApp</strong>
@@ -280,7 +289,7 @@
                         </span>
                         <i class="fas fa-arrow-right cta-arrow"></i>
                     </a>
-                    <a class="cta-card cta-instagram magnetic" href="https://www.instagram.com/iconic_turkiye" target="_blank" rel="noopener">
+                    <a class="cta-card cta-instagram" href="https://www.instagram.com/iconic_turkiye" target="_blank" rel="noopener">
                         <span class="cta-icon"><i class="fab fa-instagram"></i></span>
                         <span class="cta-text">
                             <strong data-i18n="contact.ig">Follow on Instagram</strong>
@@ -288,7 +297,7 @@
                         </span>
                         <i class="fas fa-arrow-right cta-arrow"></i>
                     </a>
-                    <a class="cta-card cta-phone magnetic" href="tel:+905013450175">
+                    <a class="cta-card cta-phone" href="tel:+905013450175">
                         <span class="cta-icon"><i class="fas fa-phone"></i></span>
                         <span class="cta-text">
                             <strong data-i18n="contact.call">Call us</strong>
@@ -305,27 +314,24 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-big" aria-hidden="true">ICONIC</div>
-            <div class="footer-content">
-                <div class="footer-section">
-                    <img src="assets/iconic.png" alt="Iconic" class="footer-logo">
-                    <p data-i18n="footer.tag">Social media & creative agency in Türkiye.</p>
-                </div>
-                <div class="footer-section">
+            <div class="footer-cols">
+                <div class="footer-section footer-links">
                     <h3 data-i18n="footer.links">Quick links</h3>
                     <ul>
+                        <li><a href="#home" data-i18n="nav.home">Home</a></li>
                         <li><a href="#services" data-i18n="nav.services">Services</a></li>
                         <li><a href="#process" data-i18n="nav.process">Process</a></li>
                         <li><a href="#about" data-i18n="nav.about">About</a></li>
                         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
-                <div class="footer-section">
+                <div class="footer-section footer-contact">
                     <h3 data-i18n="footer.contact">Contact</h3>
                     <p><a href="tel:+905013450175" dir="ltr">+90 501 345 01 75</a></p>
                     <p><a href="https://www.instagram.com/iconic_turkiye" target="_blank" rel="noopener">@iconic_turkiye</a></p>
                     <div class="social-links">
                         <a href="https://www.instagram.com/iconic_turkiye" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/905013450175" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://wa.me/905013450175" data-wa target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
             </div>
@@ -335,10 +341,24 @@
         </div>
     </footer>
 
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/905013450175" class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <!-- Floating WhatsApp + popup -->
+    <a href="https://wa.me/905013450175" data-wa class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
+    <div class="wa-modal" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle" hidden>
+        <div class="wa-backdrop" data-close></div>
+        <div class="wa-card">
+            <button class="wa-close" data-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+            <div class="wa-ico"><span class="wa-wave w1"></span><span class="wa-wave w2"></span><span class="wa-wave w3"></span><i class="fab fa-whatsapp"></i></div>
+            <h3 id="waTitle" data-i18n="wa.title">Let's talk on WhatsApp</h3>
+            <p class="wa-sub"><span class="pulse-dot"></span> <span data-i18n="wa.sub">We usually reply within minutes.</span></p>
+            <div class="wa-number" id="waNumber" dir="ltr"></div>
+            <div class="wa-actions">
+                <button class="wa-copy" id="waCopy" type="button"><i class="far fa-copy"></i> <span data-i18n="wa.copy">Copy</span></button>
+                <a class="wa-go" id="waGo" href="https://wa.me/905013450175" target="_blank" rel="noopener"><span class="wa-go-fill"></span><i class="fab fa-whatsapp"></i> <span data-i18n="wa.contact">Contact now</span> <i class="fas fa-arrow-right wa-go-arrow"></i></a>
+            </div>
+        </div>
+    </div>
     <button class="scroll-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <script src="script.js"></script>
