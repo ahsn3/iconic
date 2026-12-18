@@ -638,7 +638,7 @@ html[lang="ar"] :is(.services-grid, .process-line, .stats, .cta-actions, .feat-g
 html[lang="ar"] .process-progress { transform-origin: right; }
 
 /* Word-by-word animated text: keep Arabic word order right-to-left, but left-aligned like English */
-html[lang="ar"] :is(.split, .scrub) { direction: rtl; text-align: left; }
+html[lang="ar"] :is(.split, .scrub) { direction: rtl; unicode-bidi: isolate !important; text-align: left !important; }
 html[lang="ar"] :is(p, h1, h2, h3, li, small, strong, .nav-link, .eyebrow, .btn, .explore, .o-name, .wa-sub) { unicode-bidi: plaintext; text-align: match-parent; }
 
 $1
